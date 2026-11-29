@@ -3,7 +3,7 @@ WidgetMetadata = {
   title: "PornHD 4K",
   description: "pornhd4k.net 列表、工作室、标签、搜索与 HLS 播放源",
   author: "Coko",
-  version: "1.1.3",
+  version: "1.1.4",
   requiredVersion: "0.0.1",
   site: "https://pornhd4k.net",
   detailCacheDuration: 30,
@@ -63,7 +63,7 @@ WidgetMetadata = {
 var SITE = "https://pornhd4k.net";
 var UA_IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
 var UA_DESKTOP = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
-var PH_SALT = "98126avrbi6m49vd7shxkn985";
+var PH_SALT = "198126avrbi6m49vd7shxkn985";
 var PH_TOKEN_SEED = "n1sqcua67bcq9826avrbi6m49vd7shxkn985mhodk06twz87wwxtp3dqiicks2dfyud213k6ygiomq01s94e4tr9v0k887bkyud213k6ygiomq01s94e4tr9v0k887bkqocxzw39esdyfhvtkpzq9n4e7at4kc6k8sxom08bl4dukp16h09oplu7zov4m5f8";
 
 function phMd5(str) {

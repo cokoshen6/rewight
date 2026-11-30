@@ -1,4 +1,4 @@
-var WidgetMetadata = {"id":"juhe.baidu","title":"聚合百度版","version":"1.2.0","requiredVersion":"0.0.1","description":"纯百度聚合（花卷/虎斑/多多）：读取百度网盘分享并返回原画直链，不转存；只使用本模块百度 Cookie；旧版收藏/历史链接需重新添加。","author":"夏恩","site":"https://github.com/InchStudio/ForwardWidgets","detailCacheDuration":3600,"credentialSource":"local","globalParams":[{"name":"baiduCookie","title":"百度 Cookie","type":"input","value":""},{"name":"resourceCategory","title":"资源标签","type":"enumeration","value":"none","enumOptions":[{"title":"不标注","value":"none"},{"title":"8K标记(旧)","value":"8k"},{"title":"4K","value":"4k"},{"title":"1080P","value":"1080p"},{"title":"其他","value":"other"}]},{"name":"host_huajuan","title":"花卷站点地址","type":"input","value":"https://www.hjzhencai.top"},{"name":"host_huban","title":"虎斑站点地址","type":"input","value":"http://43.248.128.118:16969"},{"name":"host_duoduo","title":"多多站点地址","type":"input","value":"https://tv.214521.xyz"}],"modules":[{"id":"loadResource","title":"聚合百度[盘]","description":"按当前影片详情并发搜索各源并返回百度网盘播放源","functionName":"loadResource","type":"stream","cacheDuration":0,"params":[]},{"id":"clearRexCatalogCache","title":"刷新网盘目录缓存","functionName":"clearRexCatalogCache","cacheDuration":0,"params":[]}],"search":{"title":"搜索聚合百度","functionName":"search","params":[{"name":"keyword","title":"关键词","type":"input","value":""},{"name":"page","title":"页码","type":"page","value":"1"}]}};
+var WidgetMetadata = {"id":"juhe.baidu","title":"聚合百度版","version":"1.2.1","requiredVersion":"0.0.1","description":"纯百度聚合（花卷/虎斑/多多）：读取百度网盘分享并返回原画直链，不转存；只使用本模块百度 Cookie；旧版收藏/历史链接需重新添加。","author":"夏恩","site":"https://github.com/InchStudio/ForwardWidgets","detailCacheDuration":3600,"credentialSource":"local","globalParams":[{"name":"baiduCookie","title":"百度 Cookie","type":"input","value":""},{"name":"resourceCategory","title":"资源标签","type":"enumeration","value":"none","enumOptions":[{"title":"不标注","value":"none"},{"title":"8K标记(旧)","value":"8k"},{"title":"4K","value":"4k"},{"title":"1080P","value":"1080p"},{"title":"其他","value":"other"}]},{"name":"host_huajuan","title":"花卷站点地址","type":"input","value":"https://www.hjzhencai.top"},{"name":"host_huban","title":"虎斑站点地址","type":"input","value":"http://43.248.128.118:16969"},{"name":"host_duoduo","title":"多多站点地址","type":"input","value":"https://tv.214521.xyz"},{"name":"mediaRefApiKey","title":"MediaRef 密钥","type":"input","value":""}],"modules":[{"id":"loadResource","title":"聚合百度[盘]","description":"按当前影片详情并发搜索各源并返回百度网盘播放源","functionName":"loadResource","type":"stream","cacheDuration":0,"params":[]},{"id":"clearRexCatalogCache","title":"刷新网盘目录缓存","functionName":"clearRexCatalogCache","cacheDuration":0,"params":[]}],"search":{"title":"搜索聚合百度","functionName":"search","params":[{"name":"keyword","title":"关键词","type":"input","value":""},{"name":"page","title":"页码","type":"page","value":"1"}]}};
 var DriveEngine = (function(){var WidgetMetadata;
 WidgetMetadata = {"id":"juhe.baidu.rex","title":"聚合百度版","version":"2.2.4","requiredVersion":"0.0.1","description":"全盘影视搜索，支持夸克、百度、UC、115、123、移动、天翼、迅雷网盘及外挂字幕。","author":"balge","site":"https://quanpan.xyz","detailCacheDuration":1800,"globalParams":[{"name":"site","title":"站点地址（留空使用全盘搜索）","type":"input","value":"https://quanpan.xyz"},{"name":"quarkCookie","title":"垮 Cookie","type":"input"},{"name":"baiduCookie","title":"佰 Cookie","type":"input"},{"name":"cookie115","title":"伍 Cookie","type":"input"},{"name":"xunleiAuth","title":"迅雷访问令牌","type":"input","value":"","placeholders":[{"title":"填写 access_token 或 Authorization；自动识别 Web/App；迅雷三项全部留空时使用通用配置","value":""}]},{"name":"xunleiRefreshToken","title":"迅雷刷新令牌","type":"input","value":"","placeholders":[{"title":"填写 refresh_token，用于自动续期；可留空；迅雷三项全部留空时使用通用配置","value":""}]},{"name":"xunleiDeviceId","title":"迅雷设备号","type":"input","value":"","placeholders":[{"title":"填写 device_id；留空优先从令牌读取，否则使用默认设备号；迅雷三项全部留空时使用通用配置","value":""}]},{"name":"guangyaAuth","title":"光鸭访问令牌","type":"input","value":"","placeholders":[{"title":"填写 accessToken；光鸭三项全部留空时使用通用配置","value":""}]},{"name":"guangyaRefreshToken","title":"光鸭刷新令牌","type":"input","value":"","placeholders":[{"title":"填写 refreshToken，用于自动续期；可留空；光鸭三项全部留空时使用通用配置","value":""}]},{"name":"guangyaDeviceId","title":"光鸭设备号","type":"input","value":"","placeholders":[{"title":"填写 deviceId；留空使用默认设备号；光鸭三项全部留空时使用通用配置","value":""}]},{"name":"multiSource","title":"聚合搜索","type":"enumeration","value":"enabled","enumOptions":[{"title":"启用","value":"enabled"},{"title":"禁用","value":"disabled"}]}],"modules":[{"id":"searchResources","title":"搜索网盘资源","functionName":"search","cacheDuration":0,"params":[{"name":"keyword","title":"关键词","type":"input"}]},{"id":"refreshCatalog","title":"刷新目录缓存","functionName":"clearRexCatalogCache","cacheDuration":0,"params":[]},{"id":"loadResource","title":"加载资源","functionName":"loadResource","type":"stream","cacheDuration":0,"params":[]}],"search":{"title":"全盘搜索","functionName":"search","params":[{"name":"keyword","title":"关键词","type":"input"},{"name":"page","title":"页码","type":"page"}]}};
 
@@ -5799,6 +5799,74 @@ async function loadDetail(input) {
   return juheLabelDetail(await DriveEngine.loadDetail(rexNormalizeEngineLink(DriveEngine.encode(detail))), params);
 }
 
+function juheHasChinese(text) {
+  return /[\u4e00-\u9fff]/.test(String(text || ''));
+}
+function juheMediaRefTmdbId(params) {
+  var id = String(params.tmdbId || params.tmdbID || '').trim();
+  if (/^\d+$/.test(id)) return id;
+  var raw = String(params.id || params.link || '');
+  var m = /(?:tmdb:)?(?:movie|tv):(\d{1,10})/.exec(raw) || /themoviedb\.org\/(?:movie|tv)\/(\d{1,10})/.exec(raw);
+  if (m) return m[1];
+  if (/^\d{1,10}$/.test(raw.trim())) return raw.trim();
+  return '';
+}
+async function juheMediaRefTitle(params) {
+  var key = String(params.mediaRefApiKey || '').trim();
+  var workTitle = String(params.seriesName || params.title || params.name || '').trim();
+  var tmdbId = juheMediaRefTmdbId(params);
+  if (!key || !tmdbId || juheHasChinese(workTitle)) return null;
+  var type = params.type === 'movie' ? 'movie' : 'tv';
+  var cacheKey = 'juhe.baidu.mediaref.title:' + type + ':' + tmdbId;
+  try {
+    var raw = await juheReadValue(cacheKey);
+    if (raw) {
+      var rec = JSON.parse(raw);
+      if (rec && typeof rec.title === 'string' && rec.title && Number(rec.expires) > Date.now()) return rec.title;
+    }
+  } catch (_) {}
+  var zh = '';
+  try {
+    var body = {ref: {tmdb: {type: type === 'movie' ? 'MEDIA_TYPE_MOVIE' : 'MEDIA_TYPE_TV', id: Number(tmdbId)}}};
+    var url = 'https://api.mediaref.org/mediaref.v1.MediaService/GetMedia';
+    var headers = {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'};
+    var res;
+    if (Widget && Widget.http && typeof Widget.http.request === 'function') {
+      res = await Widget.http.request({url: url, method: 'POST', timeout: 10, headers: headers, data: JSON.stringify(body)});
+    } else if (Widget && Widget.http && typeof Widget.http.post === 'function') {
+      res = await Widget.http.post(url, JSON.stringify(body), {timeout: 10000, headers: headers});
+    } else {
+      return null;
+    }
+    var status = Number((res && (res.status || res.statusCode)) || 0);
+    if (status && (status < 200 || status >= 300)) return null;
+    var payload = (res && res.data !== undefined) ? res.data : res;
+    var json = typeof payload === 'string' ? JSON.parse(payload) : payload;
+    var snap = json && json.document && json.document.media && json.document.media.snapshot;
+    if (snap && typeof snap.title === 'string' && snap.title.trim()) zh = snap.title.trim();
+  } catch (_) {
+    return null;
+  }
+  if (!zh || !juheHasChinese(zh)) return null;
+  try {
+    await juheWriteMany([[cacheKey, JSON.stringify({title: zh, expires: Date.now() + 30 * 86400000})]]);
+  } catch (_) {}
+  return zh;
+}
+async function juheResolveMediaRefTitle(params) {
+  var zh = await juheMediaRefTitle(params);
+  if (!zh) return params;
+  var workTitle = String(params.seriesName || params.title || params.name || '').trim();
+  var out = Object.assign({}, params);
+  if (String(out.seriesName || '') === workTitle) out.seriesName = zh;
+  if (String(out.title || '') === workTitle) out.title = zh;
+  if (String(out.name || '') === workTitle) out.name = zh;
+  var alts = Array.isArray(out.alternativeTitles) ? out.alternativeTitles.slice() : [];
+  if (workTitle && alts.indexOf(workTitle) < 0) alts.push(workTitle);
+  out.alternativeTitles = alts;
+  return out;
+}
+
 async function loadResource(params) {
   params = params || {};
   params.credentialSource = 'local';
@@ -5940,6 +6008,7 @@ loadResource = async function (params) {
     }
     return juheLabelResources(await DriveEngine.loadResource(Object.assign({}, safe, { link: safeLink })), safe);
   }
+  safe = await juheResolveMediaRefTitle(safe);
   return juheLabelResources(await DriveEngine.loadResource(safe, juheDiscovery(safe)), safe);
 };
 

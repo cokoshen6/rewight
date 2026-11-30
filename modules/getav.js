@@ -1,7 +1,7 @@
 WidgetMetadata = {
     "id": "getav",
     "title": "GetAV",
-    "version": "1.5.1",
+    "version": "1.5.7",
     "requiredVersion": "0.0.1",
     "description": "Getav视频",
     "author": "Coko",
@@ -57,7 +57,7 @@ WidgetMetadata = {
         {
             "id": "latest",
             "title": "最新",
-            "description": "最新作品（可按发行/上传/更新排序）",
+            "description": "最新作品（站点默认按上传日期，可选发行日期 / 内容更新）",
             "functionName": "loadLatest",
             "cacheDuration": 600,
             "params": [
@@ -65,7 +65,7 @@ WidgetMetadata = {
                     "name": "sort",
                     "title": "排序",
                     "type": "enumeration",
-                    "value": "releaseDate",
+                    "value": "uploadDate",
                     "enumOptions": [
                         {
                             "title": "发行日期",
@@ -90,8 +90,8 @@ WidgetMetadata = {
         },
         {
             "id": "hot",
-            "title": "人气榜",
-            "description": "按人气排序（今日 / 本周 / 本月 / 总榜）",
+            "title": "热门",
+            "description": "站点「热门」页：今日 / 本周 / 本月 / 总榜人气排序",
             "functionName": "loadHot",
             "cacheDuration": 600,
             "params": [
@@ -99,15 +99,15 @@ WidgetMetadata = {
                     "name": "period",
                     "title": "榜单",
                     "type": "enumeration",
-                    "value": "weekly",
+                    "value": "daily",
                     "enumOptions": [
-                        {
-                            "title": "本周人气",
-                            "value": "weekly"
-                        },
                         {
                             "title": "今日人气",
                             "value": "daily"
+                        },
+                        {
+                            "title": "本周人气",
+                            "value": "weekly"
                         },
                         {
                             "title": "本月人气",
@@ -129,7 +129,7 @@ WidgetMetadata = {
         {
             "id": "category",
             "title": "分类",
-            "description": "最新 / 新片 / 无码 / 有码 / 字幕 / 4K / FC2 / 精校字幕 / 机翻字幕；全部无码不提供上游无效的发行日排序",
+            "description": "与站点导航一致：最新 / 新片上市 / 4K / 精校字幕 / 机翻字幕 / AI 去码 / 无码 / 有码 / FC2；过滤按站点列表页筛选项（单人作品 / AI 去码 / 中文字幕 / 4K）",
             "functionName": "loadCategory",
             "cacheDuration": 0,
             "params": [
@@ -137,15 +137,31 @@ WidgetMetadata = {
                     "name": "category",
                     "title": "分类",
                     "type": "enumeration",
-                    "value": "new-releases",
+                    "value": "latest",
                     "enumOptions": [
                         {
                             "title": "最新",
                             "value": "latest"
                         },
                         {
-                            "title": "新片",
+                            "title": "新片上市",
                             "value": "new-releases"
+                        },
+                        {
+                            "title": "4K",
+                            "value": "4k"
+                        },
+                        {
+                            "title": "精校字幕",
+                            "value": "subtitle-refined"
+                        },
+                        {
+                            "title": "机翻字幕",
+                            "value": "subtitle-machine"
+                        },
+                        {
+                            "title": "AI 去码",
+                            "value": "ai-uncensored"
                         },
                         {
                             "title": "无码",
@@ -156,24 +172,48 @@ WidgetMetadata = {
                             "value": "censored"
                         },
                         {
-                            "title": "字幕",
-                            "value": "subtitle"
+                            "title": "FC2",
+                            "value": "fc2"
+                        }
+                    ]
+                },
+                {
+                    "name": "filter",
+                    "title": "过滤",
+                    "type": "enumeration",
+                    "value": "all",
+                    "belongTo": {
+                        "paramName": "category",
+                        "value": [
+                            "latest",
+                            "new-releases",
+                            "4k",
+                            "subtitle-refined",
+                            "ai-uncensored",
+                            "uncensored",
+                            "censored"
+                        ]
+                    },
+                    "enumOptions": [
+                        {
+                            "title": "全部",
+                            "value": "all"
+                        },
+                        {
+                            "title": "单人作品",
+                            "value": "solo"
+                        },
+                        {
+                            "title": "AI 去码",
+                            "value": "uc"
+                        },
+                        {
+                            "title": "中文字幕",
+                            "value": "sub"
                         },
                         {
                             "title": "4K",
-                            "value": "4k"
-                        },
-                        {
-                            "title": "FC2",
-                            "value": "fc2"
-                        },
-                        {
-                            "title": "精校字幕",
-                            "value": "subtitle-refined"
-                        },
-                        {
-                            "title": "机翻字幕",
-                            "value": "subtitle-machine"
+                            "value": "is4k"
                         }
                     ]
                 },
@@ -187,12 +227,12 @@ WidgetMetadata = {
                         "value": [
                             "latest",
                             "new-releases",
-                            "censored",
-                            "subtitle",
                             "4k",
-                            "fc2",
                             "subtitle-refined",
-                            "subtitle-machine"
+                            "subtitle-machine",
+                            "ai-uncensored",
+                            "censored",
+                            "fc2"
                         ]
                     },
                     "enumOptions": [
@@ -205,12 +245,12 @@ WidgetMetadata = {
                             "value": "popular"
                         },
                         {
-                            "title": "评分",
-                            "value": "rating"
-                        },
-                        {
                             "title": "收藏",
                             "value": "favorites"
+                        },
+                        {
+                            "title": "评分",
+                            "value": "rating"
                         },
                         {
                             "title": "发行日期",
@@ -243,12 +283,12 @@ WidgetMetadata = {
                             "value": "popular"
                         },
                         {
-                            "title": "评分",
-                            "value": "rating"
-                        },
-                        {
                             "title": "收藏",
                             "value": "favorites"
+                        },
+                        {
+                            "title": "评分",
+                            "value": "rating"
                         },
                         {
                             "title": "时长",
@@ -266,7 +306,7 @@ WidgetMetadata = {
         {
             "id": "genre",
             "title": "按类型",
-            "description": "类型可按最新、最热、收藏、发行日期或时长排序；更多类型可按完整名称或ID查询",
+            "description": "类型可按最新、最热、收藏、评分、发行日期或时长排序；更多类型可按完整名称或ID查询",
             "functionName": "loadGenre",
             "cacheDuration": 600,
             "params": [
@@ -281,12 +321,12 @@ WidgetMetadata = {
                             "value": "7"
                         },
                         {
-                            "title": "单人作品",
-                            "value": "4"
-                        },
-                        {
                             "title": "DMM独家",
                             "value": "5"
+                        },
+                        {
+                            "title": "单人作品",
+                            "value": "4"
                         },
                         {
                             "title": "巨乳",
@@ -309,28 +349,16 @@ WidgetMetadata = {
                             "value": "24"
                         },
                         {
-                            "title": "无码破解",
-                            "value": "232"
-                        },
-                        {
                             "title": "熟女",
                             "value": "187"
                         },
                         {
+                            "title": "无码破解",
+                            "value": "232"
+                        },
+                        {
                             "title": "苗条",
                             "value": "18"
-                        },
-                        {
-                            "title": "数字马赛克",
-                            "value": "183"
-                        },
-                        {
-                            "title": "白天出轨",
-                            "value": "250"
-                        },
-                        {
-                            "title": "剧情",
-                            "value": "25"
                         },
                         {
                             "title": "荡妇",
@@ -341,12 +369,20 @@ WidgetMetadata = {
                             "value": "28"
                         },
                         {
-                            "title": "花痴",
-                            "value": "27"
+                            "title": "剧情",
+                            "value": "25"
                         },
                         {
-                            "title": "淫乱真实",
-                            "value": "229"
+                            "title": "数字马赛克",
+                            "value": "183"
+                        },
+                        {
+                            "title": "白天出轨",
+                            "value": "250"
+                        },
+                        {
+                            "title": "花痴",
+                            "value": "27"
                         },
                         {
                             "title": "乳交",
@@ -357,24 +393,36 @@ WidgetMetadata = {
                             "value": "3"
                         },
                         {
-                            "title": "姐姐",
-                            "value": "12"
+                            "title": "淫乱真实",
+                            "value": "229"
                         },
                         {
                             "title": "高潮",
                             "value": "11"
                         },
                         {
-                            "title": "潮吹",
-                            "value": "16"
+                            "title": "姐姐",
+                            "value": "12"
                         },
                         {
                             "title": "女上位",
                             "value": "36"
                         },
                         {
+                            "title": "潮吹",
+                            "value": "16"
+                        },
+                        {
                             "title": "接吻",
                             "value": "238"
+                        },
+                        {
+                            "title": "戏剧",
+                            "value": "601"
+                        },
+                        {
+                            "title": "白领女性",
+                            "value": "31"
                         },
                         {
                             "title": "通奸",
@@ -385,24 +433,16 @@ WidgetMetadata = {
                             "value": "224"
                         },
                         {
-                            "title": "白领女性",
-                            "value": "31"
-                        },
-                        {
-                            "title": "戏剧",
-                            "value": "601"
-                        },
-                        {
                             "title": "颜射",
                             "value": "59"
                         },
                         {
-                            "title": "连裤袜",
-                            "value": "20"
-                        },
-                        {
                             "title": "素人作品",
                             "value": "233"
+                        },
+                        {
+                            "title": "连裤袜",
+                            "value": "20"
                         },
                         {
                             "title": "美乳",
@@ -413,48 +453,52 @@ WidgetMetadata = {
                             "value": "29"
                         },
                         {
-                            "title": "流汗",
-                            "value": "258"
-                        },
-                        {
-                            "title": "汗流浃背",
-                            "value": "100"
+                            "title": "大屁股",
+                            "value": "230"
                         },
                         {
                             "title": "屁股",
                             "value": "69"
                         },
                         {
+                            "title": "流汗",
+                            "value": "258"
+                        },
+                        {
                             "title": "恋腿癖",
                             "value": "79"
-                        },
-                        {
-                            "title": "女教师",
-                            "value": "21"
-                        },
-                        {
-                            "title": "大屁股",
-                            "value": "230"
                         },
                         {
                             "title": "巨臀",
                             "value": "54"
                         },
                         {
-                            "title": "姐妹",
-                            "value": "68"
-                        },
-                        {
                             "title": "乱交",
                             "value": "73"
+                        },
+                        {
+                            "title": "汗流浃背",
+                            "value": "100"
                         },
                         {
                             "title": "妹妹",
                             "value": "239"
                         },
                         {
+                            "title": "女教师",
+                            "value": "21"
+                        },
+                        {
+                            "title": "姐妹",
+                            "value": "68"
+                        },
+                        {
                             "title": "制服",
                             "value": "57"
+                        },
+                        {
+                            "title": "4小时以上作品",
+                            "value": "157"
                         },
                         {
                             "title": "主观视角",
@@ -473,12 +517,24 @@ WidgetMetadata = {
                             "value": "240"
                         },
                         {
+                            "title": "深喉",
+                            "value": "88"
+                        },
+                        {
+                            "title": "合集",
+                            "value": "191"
+                        },
+                        {
                             "title": "偶像艺人",
                             "value": "17"
                         },
                         {
-                            "title": "深喉",
-                            "value": "88"
+                            "title": "乳液",
+                            "value": "62"
+                        },
+                        {
+                            "title": "精选综合",
+                            "value": "288"
                         },
                         {
                             "title": "纪录片",
@@ -489,8 +545,8 @@ WidgetMetadata = {
                             "value": "46"
                         },
                         {
-                            "title": "乳液",
-                            "value": "62"
+                            "title": "原作联动",
+                            "value": "97"
                         },
                         {
                             "title": "偶像",
@@ -501,36 +557,16 @@ WidgetMetadata = {
                             "value": "13"
                         },
                         {
-                            "title": "淫语",
-                            "value": "49"
-                        },
-                        {
-                            "title": "原作联动",
-                            "value": "97"
-                        },
-                        {
                             "title": "后宫",
                             "value": "109"
                         },
                         {
-                            "title": "婆婆",
-                            "value": "195"
-                        },
-                        {
-                            "title": "4小时以上作品",
-                            "value": "157"
-                        },
-                        {
-                            "title": "合集",
-                            "value": "191"
-                        },
-                        {
-                            "title": "精选综合",
-                            "value": "288"
-                        },
-                        {
                             "title": "羞耻",
                             "value": "19"
+                        },
+                        {
+                            "title": "淫语",
+                            "value": "49"
                         },
                         {
                             "title": "足交",
@@ -539,6 +575,10 @@ WidgetMetadata = {
                         {
                             "title": "手交",
                             "value": "50"
+                        },
+                        {
+                            "title": "婆婆",
+                            "value": "195"
                         },
                         {
                             "title": "内衣",
@@ -557,52 +597,52 @@ WidgetMetadata = {
                             "value": "146"
                         },
                         {
-                            "title": "女上司",
-                            "value": "44"
-                        },
-                        {
                             "title": "企划",
                             "value": "247"
                         },
                         {
-                            "title": "角色扮演",
-                            "value": "80"
-                        },
-                        {
-                            "title": "首次亮相",
-                            "value": "9"
-                        },
-                        {
-                            "title": "拘束",
-                            "value": "53"
-                        },
-                        {
-                            "title": "浴衣",
-                            "value": "257"
-                        },
-                        {
-                            "title": "温泉",
-                            "value": "75"
-                        },
-                        {
-                            "title": "妓女",
-                            "value": "81"
+                            "title": "女上司",
+                            "value": "44"
                         },
                         {
                             "title": "滥交",
                             "value": "640"
                         },
                         {
+                            "title": "角色扮演",
+                            "value": "80"
+                        },
+                        {
                             "title": "美容院",
                             "value": "48"
                         },
                         {
-                            "title": "高个",
-                            "value": "38"
+                            "title": "拘束",
+                            "value": "53"
+                        },
+                        {
+                            "title": "首次亮相",
+                            "value": "9"
+                        },
+                        {
+                            "title": "浴衣",
+                            "value": "257"
                         },
                         {
                             "title": "高挑",
                             "value": "237"
+                        },
+                        {
+                            "title": "妓女",
+                            "value": "81"
+                        },
+                        {
+                            "title": "温泉",
+                            "value": "75"
+                        },
+                        {
+                            "title": "高个",
+                            "value": "38"
                         },
                         {
                             "title": "原作改编",
@@ -611,6 +651,70 @@ WidgetMetadata = {
                         {
                             "title": "各种职业",
                             "value": "74"
+                        },
+                        {
+                            "title": "后入",
+                            "value": "132"
+                        },
+                        {
+                            "title": "其他恋物癖",
+                            "value": "163"
+                        },
+                        {
+                            "title": "恋乳",
+                            "value": "670"
+                        },
+                        {
+                            "title": "处男",
+                            "value": "65"
+                        },
+                        {
+                            "title": "辣妹",
+                            "value": "265"
+                        },
+                        {
+                            "title": "女生",
+                            "value": "135"
+                        },
+                        {
+                            "title": "巨大阴茎",
+                            "value": "267"
+                        },
+                        {
+                            "title": "短裙",
+                            "value": "261"
+                        },
+                        {
+                            "title": "M男",
+                            "value": "56"
+                        },
+                        {
+                            "title": "护士",
+                            "value": "66"
+                        },
+                        {
+                            "title": "第一人称摄影",
+                            "value": "613"
+                        },
+                        {
+                            "title": "女大学生",
+                            "value": "96"
+                        },
+                        {
+                            "title": "按摩",
+                            "value": "64"
+                        },
+                        {
+                            "title": "女佣",
+                            "value": "30"
+                        },
+                        {
+                            "title": "玩具",
+                            "value": "2"
+                        },
+                        {
+                            "title": "礼仪小姐",
+                            "value": "254"
                         }
                     ]
                 },
@@ -647,6 +751,10 @@ WidgetMetadata = {
                         {
                             "title": "收藏",
                             "value": "favorites"
+                        },
+                        {
+                            "title": "评分",
+                            "value": "rating"
                         },
                         {
                             "title": "发行日期",
@@ -783,6 +891,23 @@ WidgetMetadata = {
                     ]
                 },
                 {
+                    "name": "peopleId",
+                    "title": "演员 ID（详情页点演员时自动带入）",
+                    "description": "留空则使用下方目录选择；也可填纯数字演员 ID。",
+                    "type": "input",
+                    "value": "",
+                    "placeholders": [
+                        {
+                            "title": "留空使用目录选择",
+                            "value": ""
+                        },
+                        {
+                            "title": "1991",
+                            "value": "1991"
+                        }
+                    ]
+                },
+                {
                     "name": "catalogQuery",
                     "title": "更多：名称或ID（覆盖上方选择）",
                     "type": "input",
@@ -813,12 +938,12 @@ WidgetMetadata = {
                             "value": "popular"
                         },
                         {
-                            "title": "评分",
-                            "value": "rating"
-                        },
-                        {
                             "title": "收藏",
                             "value": "favorites"
+                        },
+                        {
+                            "title": "评分",
+                            "value": "rating"
                         },
                         {
                             "title": "发行日期",
@@ -1081,12 +1206,12 @@ WidgetMetadata = {
                             "value": "popular"
                         },
                         {
-                            "title": "评分",
-                            "value": "rating"
-                        },
-                        {
                             "title": "收藏",
                             "value": "favorites"
+                        },
+                        {
+                            "title": "评分",
+                            "value": "rating"
                         },
                         {
                             "title": "发行日期",
@@ -1525,12 +1650,12 @@ WidgetMetadata = {
                             "value": "popular"
                         },
                         {
-                            "title": "评分",
-                            "value": "rating"
-                        },
-                        {
                             "title": "收藏",
                             "value": "favorites"
+                        },
+                        {
+                            "title": "评分",
+                            "value": "rating"
                         },
                         {
                             "title": "发行日期",
@@ -1631,9 +1756,14 @@ WidgetMetadata = {
         {
             "name": "sessionHost",
             "title": "登录域名（与 Cookie 所属域名一致）",
+            "description": "必须选择复制 Cookie 时所在的实际网站；未选择时不发送任何凭证。",
             "type": "enumeration",
-            "value": "https://getav.me",
+            "value": "",
             "enumOptions": [
+                {
+                    "title": "请选择（不发送凭证）",
+                    "value": ""
+                },
                 {
                     "title": "getav.me",
                     "value": "https://getav.me"
@@ -1677,6 +1807,9 @@ const GA_LINK = "getav:";
 const GA_PAGE_SIZE = 20;
 const GA_PRIVATE_MARKER = "@private:";
 const GA_HTTP_TIMEOUT = 15;
+const GA_API_BUDGET = 20000;
+const GA_SIMILAR_BUDGET = 6000;
+const GA_COVER_MISS_TTL = 900000;
 
 function gaSafeText(raw) {
     if (typeof raw !== "string" && typeof raw !== "number") return "";
@@ -1740,7 +1873,7 @@ function gaHttpStatus(error) {
     const direct = gaStatus(error && error.response || error);
     if (direct) return direct;
     const text = error && typeof error.message === "string" ? error.message : "";
-    const m = text.match(/^HTTP (\d{3}):/);
+    const m = text.match(/(?:^|[^0-9])HTTP[ :]?(\d{3})(?:[^0-9]|$)/i);
     return m ? Number(m[1]) : 0;
 }
 
@@ -1834,21 +1967,32 @@ async function gaDmmStills(code) {
         urls.push("https://pics.dmm.co.jp/digital/video/" + cid + "/" + cid + "jp-" + String(i).padStart(3, "0") + ".jpg");
         flags.push(false);
     }
-    const jobs = urls.map((url, index) => async () => { flags[index] = await gaProbeStill(url); });
+    const probeFirst = await gaProbeStill(urls[0]);
+    flags[0] = probeFirst;
+    if (!probeFirst) return [];
+    const jobs = urls.slice(1).map((url, index) => async () => { flags[index + 1] = await gaProbeStill(url); });
     await gaPool(jobs, 4, Date.now() + 9000);
     return urls.filter((url, index) => flags[index]);
 }
 
 const GA_POSTER_MIN_RANGE = "bytes=0-0";
+const GA_POSTER_PROBE_TIMEOUT = 4;
+const GA_POSTER_MIN_BYTES = 8000;
+const GA_POSTER_BUDGET = 6000;
+const GA_DMM_CONCURRENCY = 8;
 const GA_COVER_HIT_TTL = 7 * 86400000;
-const GA_COVER_STATE = { memory: Object.create(null), jobs: Object.create(null), cleaned: false };
+const GA_COVER_STATE = {
+    memory: Object.create(null), jobs: Object.create(null), cleaned: false,
+    loaded: Object.create(null), pending: Object.create(null), flushScheduled: false
+};
+const GA_COVER_WRITE_BYTES = 480000;
 
 async function gaInvalidateLegacyCoverCaches() {
     if (GA_COVER_STATE.cleaned || !Widget.storage) return;
     if (GA_COVER_STATE.cleaning) return GA_COVER_STATE.cleaning;
     const task = (async () => {
         let clean = true;
-        for (const key of ["getav_dmmcover", "getav_jdbcover"]) {
+        for (const key of ["getav_dmmcover", "getav_jdbcover", "getav_dmmcover_v2"]) {
             try {
                 if (typeof Widget.storage.remove === "function") await Widget.storage.remove(key);
                 else if (typeof Widget.storage.set === "function") await Widget.storage.set(key, "");
@@ -1872,16 +2016,17 @@ function gaCoverClean(map, max) {
         if (!id || !entry || typeof entry !== "object" || Array.isArray(entry) || typeof entry.u !== "string"
             || typeof entry.t !== "number" || !isFinite(entry.t) || entry.t <= 0 || entry.t > now + 60000) return;
         const url = entry.u ? gaHttpUrl(entry.u) : "";
-        if (entry.u && !url || now - entry.t >= (url ? GA_COVER_HIT_TTL : 900000)) return;
-        if (!out[id] || entry.t >= out[id].t) out[id] = { u: url, t: entry.t };
+        if (entry.u && !url || now - entry.t >= (url ? GA_COVER_HIT_TTL : GA_COVER_MISS_TTL)) return;
+        const prev = out[id];
+        if (!prev || (Boolean(url) !== Boolean(prev.u) ? Boolean(url) : entry.t >= prev.t)) out[id] = { u: url, t: entry.t };
     });
     const keys = Object.keys(out).sort((a, b) => out[b].t - out[a].t);
     keys.slice(max).forEach(key => { delete out[key]; });
     return out;
 }
 
-function gaCoverRead(key, max) {
-    gaInvalidateLegacyCoverCaches();
+function gaCoverSnapshot(key, max) {
+    if (GA_COVER_STATE.loaded[key]) return GA_COVER_STATE.loaded[key];
     let disk = Object.create(null);
     try {
         const raw = Widget.storage.get(key);
@@ -1889,36 +2034,86 @@ function gaCoverRead(key, max) {
     } catch (error) {}
     const memory = gaCoverClean(GA_COVER_STATE.memory[key], max), now = Date.now();
     Object.keys(memory).forEach(code => {
-        if (!disk[code] || Math.min(memory[code].t, now) >= Math.min(disk[code].t, now)) disk[code] = memory[code];
+        const cur = disk[code], next = memory[code];
+        if (!cur) { disk[code] = next; return; }
+        if (Boolean(next.u) !== Boolean(cur.u)) {
+            if (next.u) disk[code] = next;
+            return;
+        }
+        if (Math.min(next.t, now) >= Math.min(cur.t, now)) disk[code] = next;
     });
-    return gaCoverClean(disk, max);
+    const out = gaCoverClean(disk, max);
+    GA_COVER_STATE.loaded[key] = out;
+    return out;
 }
 
-function gaCoverWrite(key, map, max) {
-    const merged = gaCoverRead(key, max), patch = gaCoverClean(map, max), now = Date.now();
+function gaCoverEntry(key, max, code) {
+    const id = gaMovieId(code);
+    if (!id) return null;
+    const map = gaCoverSnapshot(key, max);
+    return map[id] || null;
+}
+
+function gaCoverTextBytes(text) {
+    let bytes = 0;
+    for (let i = 0; i < text.length; i++) {
+        const c = text.charCodeAt(i);
+        if (c < 128) bytes += 1;
+        else if (c < 2048) bytes += 2;
+        else if (c >= 0xD800 && c <= 0xDBFF && text.charCodeAt(i + 1) >= 0xDC00 && text.charCodeAt(i + 1) <= 0xDFFF) { bytes += 4; i++; }
+        else bytes += 3;
+    }
+    return bytes;
+}
+
+function gaCoverFlush(key, result) {
+    let text = JSON.stringify(result);
+    if (gaCoverTextBytes(text) > GA_COVER_WRITE_BYTES) {
+        const keys = Object.keys(result).sort((a, b) => result[a].t - result[b].t);
+        while (keys.length && gaCoverTextBytes(text) > GA_COVER_WRITE_BYTES) {
+            delete result[keys.shift()];
+            text = JSON.stringify(result);
+        }
+    }
+    try { Widget.storage.set(key, text); } catch (error) {}
+}
+
+function gaCoverScheduleFlush(key, result) {
+    GA_COVER_STATE.pending[key] = result;
+    if (GA_COVER_STATE.flushScheduled) return;
+    GA_COVER_STATE.flushScheduled = true;
+    Promise.resolve().then(() => {
+        GA_COVER_STATE.flushScheduled = false;
+        Object.keys(GA_COVER_STATE.pending).forEach(k => {
+            const value = GA_COVER_STATE.pending[k];
+            delete GA_COVER_STATE.pending[k];
+            gaCoverFlush(k, value);
+        });
+    });
+}
+
+function gaCoverMerge(key, map, max) {
+    const merged = gaCoverSnapshot(key, max), patch = gaCoverClean(map, max), now = Date.now();
     Object.keys(patch).forEach(code => {
         const cur = merged[code];
         if (patch[code].u === "" && cur && cur.u) return;
         if (!cur || Math.min(patch[code].t, now) >= Math.min(cur.t, now)) merged[code] = patch[code];
     });
     const result = gaCoverClean(merged, max);
-    let text = JSON.stringify(result);
-    if (text.length > 500000) {
-        const keys = Object.keys(result).sort((a, b) => result[a].t - result[b].t);
-        while (text.length > 500000 && keys.length) {
-            delete result[keys.shift()];
-            text = JSON.stringify(result);
-        }
-    }
     GA_COVER_STATE.memory[key] = result;
-    try { Widget.storage.set(key, text); } catch (error) {}
+    GA_COVER_STATE.loaded[key] = result;
+    return result;
+}
+
+function gaCoverWriteSoon(key, map, max) {
+    gaCoverScheduleFlush(key, gaCoverMerge(key, map, max));
 }
 
 async function gaCoverOnce(provider, code, loader) {
     const key = provider === "dmm" ? GA_DMM_CACHE_KEY : GA_JDB_CACHE_KEY;
     const max = provider === "dmm" ? GA_DMM_CACHE_MAX : GA_JDB_CACHE_MAX;
-    const cache = gaCoverRead(key, max);
-    if (cache[code]) return cache[code].u;
+    const cached = gaCoverEntry(key, max, code);
+    if (cached) return cached.u;
     const job = provider + ":" + code;
     if (GA_COVER_STATE.jobs[job]) return GA_COVER_STATE.jobs[job];
     const task = (async () => {
@@ -1926,7 +2121,7 @@ async function gaCoverOnce(provider, code, loader) {
         try { url = gaHttpUrl(await loader()); } catch (error) {}
         const patch = Object.create(null);
         patch[code] = { u: url, t: Date.now() };
-        gaCoverWrite(key, patch, max);
+        gaCoverWriteSoon(key, patch, max);
         return url;
     })();
     GA_COVER_STATE.jobs[job] = task;
@@ -1934,26 +2129,48 @@ async function gaCoverOnce(provider, code, loader) {
 }
 
 
-async function gaProbePoster(url) {
+function gaHeaderValue(response, name) {
+    const headers = response && response.headers;
+    if (!headers || typeof headers !== "object") return "";
+    const key = Object.keys(headers).find(k => k.toLowerCase() === name);
+    return key ? String(headers[key] || "") : "";
+}
+
+function gaPosterTotalBytes(response) {
+    const range = gaHeaderValue(response, "content-range");
+    if (range) {
+        const m = /\/(\d+)\s*$/.exec(range);
+        if (m) return Number(m[1]);
+    }
+    if (gaStatus(response) === 200) {
+        const value = Number(gaHeaderValue(response, "content-length"));
+        if (isFinite(value) && value > 0) return value;
+    }
+    return 0;
+}
+
+async function gaProbePoster(url, seconds) {
     const target = gaHttpUrl(url);
     if (!target) return false;
+    const timeout = typeof seconds === "number" && isFinite(seconds)
+        ? Math.max(2, Math.min(GA_POSTER_PROBE_TIMEOUT, seconds)) : GA_POSTER_PROBE_TIMEOUT;
     try {
         const res = await Widget.http.request({ url: target, method: "GET",
-            headers: { "User-Agent": GA_UA, "Range": GA_POSTER_MIN_RANGE }, timeout: 9 });
+            headers: { "User-Agent": GA_UA, "Range": GA_POSTER_MIN_RANGE }, timeout: timeout });
         const status = gaStatus(res), type = gaContentType(res);
         const body = res && res.data;
         if (typeof body === "string" && /^\s*<(?:!doctype|html)/i.test(body)) return false;
-        return (status === 200 || status === 206) && /^image\//.test(type);
+        if (!((status === 200 || status === 206) && /^image\//.test(type))) return false;
+        const total = gaPosterTotalBytes(res);
+        if (total && total < GA_POSTER_MIN_BYTES) return false;
+        return true;
     } catch (error) { return false; }
 }
 
-const GA_DMM_CACHE_KEY = "getav_dmmcover_v2";
+const GA_DMM_CACHE_KEY = "getav_dmmcover_v3";
 const GA_DMM_CACHE_MAX = 500;
-const GA_DMM_MISS_TTL = 900000;
-function gaDmmCacheGet() { return gaCoverRead(GA_DMM_CACHE_KEY, GA_DMM_CACHE_MAX); }
-function gaDmmCacheSet(map) { gaCoverWrite(GA_DMM_CACHE_KEY, map, GA_DMM_CACHE_MAX); }
-
 const GA_STILLS_CACHE_KEY = "getav_dmmstills_v2";
+const GA_STILLS_MISS_KEY = "getav_dmmstills_miss";
 const GA_STILLS_CACHE_MAX = 300;
 function gaStillsCacheGet() {
     let map = Object.create(null);
@@ -1982,34 +2199,35 @@ function gaStillsCacheSet(code, urls) {
     try { Widget.storage.set(GA_STILLS_CACHE_KEY, JSON.stringify(map)); } catch (error) {}
 }
 function gaCachedPoster(code) {
-    if (!gaMovieId(code)) return "";
-    code = gaMovieId(code);
-    const dmm = gaCoverRead(GA_DMM_CACHE_KEY, GA_DMM_CACHE_MAX)[code];
-    const jdb = gaCoverRead(GA_JDB_CACHE_KEY, GA_JDB_CACHE_MAX)[code];
-    return (dmm && dmm.u) || (jdb && jdb.u) || "";
+    const id = gaMovieId(code);
+    if (!id) return "";
+    const dmm = gaCoverEntry(GA_DMM_CACHE_KEY, GA_DMM_CACHE_MAX, id);
+    if (dmm && dmm.u) return dmm.u;
+    if (!/^FC2/i.test(id) && !/^\d{6,}-\d{3,}$/.test(id)) return "";
+    const jdb = gaCoverEntry(GA_JDB_CACHE_KEY, GA_JDB_CACHE_MAX, id);
+    return jdb && jdb.u || "";
 }
 
 async function gaFillPosters(items, deadline) {
     if (!Array.isArray(items)) return [];
     const targets = items.filter(item => item && !item.posterPath && gaMovieId(item.id));
     await gaInvalidateLegacyCoverCaches();
-    const end = typeof deadline === "number" ? deadline : Date.now() + 18000;
+    if (!targets.length) {
+        items.forEach(item => { if (item && !item.posterPath && item.backdropPath) item.posterPath = item.backdropPath; });
+        return items;
+    }
+    const end = typeof deadline === "number" ? deadline : Date.now() + GA_POSTER_BUDGET;
     const jobs = targets.map(item => async () => {
         const code = gaMovieId(item.id);
         if (/^FC2/i.test(code) || /^\d{6,}-\d{3,}$/.test(code)) return;
         const url = await gaCoverOnce("dmm", code, async () => {
-            const candidate = gaDmmPoster(code);
-            return candidate && await gaProbePoster(candidate) ? candidate : "";
+            const left = () => Math.max(2, Math.min(GA_POSTER_PROBE_TIMEOUT, (end - Date.now()) / 1000));
+            const poster = gaDmmPoster(code);
+            return poster && await gaProbePoster(poster, left()) ? poster : "";
         });
         if (url) item.posterPath = url;
     });
-    await gaPool(jobs, 4, end);
-    items.forEach(item => {
-        if (item && !item.posterPath && gaMovieId(item.id)) {
-            const code = gaMovieId(item.id);
-            if (!/^FC2/i.test(code) && !/^\d{6,}-\d{3,}$/.test(code) && item.backdropPath) item.posterPath = item.backdropPath;
-        }
-    });
+    await gaPool(jobs, GA_DMM_CONCURRENCY, end);
     await gaFillJavdbPosters(items, end);
     items.forEach(item => {
         if (item && !item.posterPath && item.backdropPath) item.posterPath = item.backdropPath;
@@ -2020,20 +2238,19 @@ async function gaFillPosters(items, deadline) {
 const GA_JAVDB_SEARCH = "https://javdb.com/search?q=";
 const GA_JAVDB_TIMEOUT = 9;
 const GA_JAVDB_CONCURRENCY = 4;
+const GA_JAVDB_LIST_MAX = 10;
 const GA_JAVDB_STAGE_TIMEOUT = 15000;
-const GA_JDB_CACHE_KEY = "getav_jdbcover_v2";
+const GA_JDB_CACHE_KEY = "getav_jdbcover_v3";
 const GA_JDB_CACHE_MAX = 300;
-const GA_JDB_MISS_TTL = 900000;
-
 function gaNormCode(s) {
-    const t = gaSafeText(s).toUpperCase();
-    const m = t.match(/^(\d+)[-_\s]+(\d+)$/);
-    if (m) return m[1] + "-" + m[2];
-    return t.replace(/[-_\s]/g, "");
+    const text = gaSafeText(s).trim().toUpperCase();
+    let m = /^FC2[-_\s]*PPV[-_\s]*(\d+)$/.exec(text);
+    if (m) return "FC2PPV:" + m[1];
+    m = /^(\d+)[-_\s]+(\d+)$/.exec(text);
+    if (m) return "PAIR:" + m[1] + ":" + m[2];
+    m = /^([A-Z]+)[-_\s]*(\d+[A-Z]?)$/.exec(text);
+    return m ? "CODE:" + m[1] + ":" + m[2] : "EXACT:" + text;
 }
-function gaJdbCacheGet() { return gaCoverRead(GA_JDB_CACHE_KEY, GA_JDB_CACHE_MAX); }
-function gaJdbCacheSet(map) { gaCoverWrite(GA_JDB_CACHE_KEY, map, GA_JDB_CACHE_MAX); }
-
 async function gaJavdbCover(code) {
     const id = gaMovieId(code);
     if (!id) return "";
@@ -2082,7 +2299,7 @@ async function gaPool(jobs, limit, deadlineMs) {
 async function gaFillJavdbPosters(items, deadline) {
     if (!Array.isArray(items)) return;
     const end = Math.min(typeof deadline === "number" ? deadline : Infinity, Date.now() + GA_JAVDB_STAGE_TIMEOUT);
-    const targets = items.filter(item => item && !item.posterPath && gaMovieId(item.id));
+    const targets = items.filter(item => item && !item.posterPath && gaMovieId(item.id)).slice(0, GA_JAVDB_LIST_MAX);
     const jobs = targets.map(item => async () => {
         const code = gaMovieId(item.id);
         if (!/^FC2/i.test(code) && !/^\d{6,}-\d{3,}$/.test(code)) return;
@@ -2138,9 +2355,11 @@ async function gaApiAt(host, path, options) {
     }
     const headers = gaHeaders(host);
     if (options && options.fresh) { headers["Cache-Control"] = "no-cache"; headers.Pragma = "no-cache"; }
+    const timeout = options && typeof options.timeout === "number"
+        ? Math.max(3, Math.min(GA_HTTP_TIMEOUT, options.timeout)) : GA_HTTP_TIMEOUT;
     let res;
     try {
-        res = await Widget.http.request({ url: host + path, method: "GET", headers: headers, timeout: GA_HTTP_TIMEOUT, allow_redirects: false });
+        res = await Widget.http.request({ url: host + path, method: "GET", headers: headers, timeout: timeout, allow_redirects: false });
     } catch (error) {
         const status = gaHttpStatus(error);
         const safe = new Error("GetAV：公共接口网络失败" + (status ? "（HTTP " + status + "）" : ""));
@@ -2161,11 +2380,18 @@ async function gaApiAt(host, path, options) {
 
 async function gaApiMany(paths, options) {
     if (!Array.isArray(paths) || !paths.length || paths.length > 3) throw new Error("GetAV：公共请求组无效");
-    const hosts = gaHosts();
-    let last = "";
+    const config = options || {};
+    const deadline = typeof config.deadline === "number" ? config.deadline : Date.now() + GA_API_BUDGET;
+    const hosts = gaHosts().slice(0, 2);
+    let last = "请求预算已用尽";
     for (const host of hosts) {
+        const remaining = Math.floor((deadline - Date.now()) / 1000);
+        if (remaining < 3) break;
+        const requestOptions = Object.assign({}, config, {
+            timeout: Math.min(GA_HTTP_TIMEOUT, remaining, config.timeout || GA_HTTP_TIMEOUT)
+        });
         try {
-            const results = await Promise.all(paths.map(path => gaApiAt(host, path, options)));
+            const results = await Promise.all(paths.map(path => gaApiAt(host, path, requestOptions)));
             _preferredHost = host;
             _hostIdx = GA_HOSTS.indexOf(host);
             try { Widget.storage.set("getav_host", host); } catch (error) {}
@@ -2175,7 +2401,7 @@ async function gaApiMany(paths, options) {
             if (error && error.gaThrottled) throw new Error("GetAV：请求过于频繁或需网页验证，请稍后再试");
         }
     }
-    throw new Error("GetAV 请求失败（镜像均不可用）：" + last);
+    throw new Error("GetAV 请求失败（已限制镜像与重试预算）：" + last);
 }
 
 async function gaApi(path, options) {
@@ -2232,10 +2458,6 @@ function gaInjected(params) {
         return { kind: "genre", id: id };
     }
     return null;
-}
-
-function gaTitle(raw, code) {
-    return String(code || "").trim() || String(raw == null ? "" : raw).trim();
 }
 
 function gaStripLeadingCode(text, code) {
@@ -2303,9 +2525,10 @@ async function gaListByFolder(kind, id, page, sortBy, options) {
     return gaList(data, options);
 }
 
-async function gaMoviesApi(category, sortBy, page) {
+async function gaMoviesApi(category, sortBy, page, extra) {
     const p = gaPageNum({ page: page });
-    const pathFor = n => "/api/movies?category=" + encodeURIComponent(category) + "&sortBy=" + encodeURIComponent(sortBy) + "&limit=" + GA_PAGE_SIZE + "&page=" + n + "&locale=zh";
+    const extraQuery = typeof extra === "string" && extra && /^[A-Za-z0-9=&_.-]+$/.test(extra) ? "&" + extra : "";
+    const pathFor = n => "/api/movies?category=" + encodeURIComponent(category) + "&sortBy=" + encodeURIComponent(sortBy) + extraQuery + "&limit=" + GA_PAGE_SIZE + "&page=" + n + "&locale=zh";
     if (category !== "latest" || sortBy !== "latest" || p === 1) return gaApi(pathFor(p));
     
     const pair = await gaApiMany([pathFor(p), pathFor(p - 1)], { fresh: true });
@@ -2320,9 +2543,11 @@ async function gaMoviesApi(category, sortBy, page) {
 async function loadLatest(params) {
     const page = gaPageNum(params);
     const inj = gaInjected(params);
-    let sort = String(params && params.sort || "releaseDate");
-    if (sort === "updatedAt") sort = "contentUpdatedAt";
     if (inj) return gaListByFolder(inj.kind, inj.id, page, "latest");
+    const sorts = ["releaseDate", "uploadDate", "contentUpdatedAt"];
+    let sort = gaSafeText(params && params.sort || "uploadDate");
+    if (sort === "updatedAt") sort = "contentUpdatedAt";
+    if (sorts.indexOf(sort) < 0) sort = "uploadDate";
     return gaList(await gaMoviesApi("latest", sort, page));
 }
 
@@ -2330,38 +2555,65 @@ async function loadHot(params) {
     const page = gaPageNum(params);
     const inj = gaInjected(params);
     if (inj) return gaListByFolder(inj.kind, inj.id, page, "popular");
-    const period = String(params && params.period || "weekly");
+    const periods = ["daily", "weekly", "monthly", "total"];
+    const raw = gaSafeText(params && params.period || "daily");
+    const period = periods.indexOf(raw) >= 0 ? raw : "daily";
     return gaList(await gaMoviesApi("hot", period, page));
 }
+
+const GA_CATEGORY_SOURCES = {
+    "latest": { api: "latest", extra: "", filters: ["solo", "uc", "sub", "is4k"] },
+    "new-releases": { api: "new-releases", extra: "", filters: ["solo", "uc", "sub", "is4k"] },
+    "4k": { api: "4k", extra: "", filters: ["solo", "uc", "sub"] },
+    "subtitle-refined": { api: "subtitle", extra: "subtitleType=refined", filters: ["solo", "uc", "is4k"] },
+    "subtitle-machine": { api: "subtitle", extra: "subtitleType=machine", filters: [] },
+    "ai-uncensored": { api: "censored", extra: "source=uc", filters: ["solo", "sub", "is4k"] },
+    "uncensored": { api: "uncensored", extra: "", filters: ["solo", "sub", "is4k"] },
+    "censored": { api: "censored", extra: "", filters: ["solo", "uc", "sub", "is4k"] },
+    "fc2": { api: "", extra: "", filters: [] }
+};
+
+const GA_CATEGORY_FILTER_QUERY = {
+    solo: "solo=1",
+    uc: "uc=1",
+    sub: "sub=1",
+    is4k: "is4k=1"
+};
+
+const GA_CATEGORY_SORTS = ["latest", "popular", "favorites", "rating", "releaseDate", "duration"];
 
 async function loadCategory(params) {
     const page = gaPageNum(params), inj = gaInjected(params);
     if (inj) return gaListByFolder(inj.kind, inj.id, page, "latest");
-    const category = gaSafeText(params && params.category || "new-releases");
-    const categories = ["latest", "new-releases", "uncensored", "censored", "subtitle", "4k", "fc2", "subtitle-refined", "subtitle-machine"];
-    if (categories.indexOf(category) < 0) return [];
+    const category = gaSafeText(params && params.category || "latest");
+    if (!Object.prototype.hasOwnProperty.call(GA_CATEGORY_SOURCES, category)) return [];
+    const source = GA_CATEGORY_SOURCES[category];
     const supplied = category === "uncensored" && params && params.uncensoredSort != null
         ? params.uncensoredSort : params && params.sortBy;
     const sortBy = gaSafeText(supplied || "latest");
-    const sorts = ["latest", "popular", "rating", "favorites", "releaseDate", "duration"];
-    if (category === "uncensored" && sortBy === "releaseDate") throw new Error("GetAV：全部无码暂不支持发行日期排序，请选择其他排序");
-    if (sorts.indexOf(sortBy) < 0) throw new Error("GetAV：排序选项无效，请重新选择");
+    const uncensored = category === "uncensored";
+    if (GA_CATEGORY_SORTS.indexOf(sortBy) < 0 || uncensored && sortBy === "releaseDate") {
+        throw new Error(uncensored && sortBy === "releaseDate"
+            ? "GetAV：无码分类不支持发行日期排序（站点该排序返回空列表），请选择其他排序"
+            : "GetAV：排序选项无效，请重新选择");
+    }
     if (category === "fc2") {
         const items = await gaListByFolder("code", "FC2PPV", page, sortBy === "releaseDate" ? "date" : sortBy);
         if (items.some(item => !/^FC2PPV-\d+$/i.test(item.id))) throw new Error("GetAV FC2 目录返回了非目标条目，已停止显示");
         return items;
     }
-    if (category === "subtitle-refined" || category === "subtitle-machine") {
-        const subtitleType = category === "subtitle-refined" ? "refined" : "machine";
-        return gaList(await gaApi("/api/movies?category=subtitle&sortBy=" + encodeURIComponent(sortBy) + "&subtitleType=" + subtitleType + "&limit=" + GA_PAGE_SIZE + "&page=" + page + "&locale=zh"));
-    }
-    return gaList(await gaMoviesApi(category, sortBy, page));
+    const wanted = gaSafeText(params && params.filter || "all");
+    const filter = source.filters.indexOf(wanted) >= 0 ? wanted : "";
+    const parts = [];
+    if (source.extra) parts.push(source.extra);
+    if (filter && GA_CATEGORY_FILTER_QUERY[filter]) parts.push(GA_CATEGORY_FILTER_QUERY[filter]);
+    return gaList(await gaMoviesApi(source.api, sortBy, page, parts.join("&")));
 }
 
 async function loadGenre(params) {
     const page = gaPageNum(params), injected = gaInjected(params);
     const rawSort = String(params && params.sortBy || "latest");
-    const sort = ["latest", "popular", "favorites", "date", "duration"].indexOf(rawSort) >= 0 ? rawSort : "latest";
+    const sort = ["latest", "popular", "favorites", "rating", "date", "duration"].indexOf(rawSort) >= 0 ? rawSort : "latest";
     if (injected && injected.kind === "star") return gaListByFolder("star", injected.id, page, sort);
     const query = gaSafeText(params && params.genreQuery).trim();
     const id = query ? await gaResolveCatalog("genre", query) : gaCatalogId("genre", params && params.genreId || "1");
@@ -2464,8 +2716,10 @@ async function gaSimilarMovies(data, code, options) {
             .filter(Boolean)
             .slice(0, 5);
         if (!genres.length) return [];
+        const deadline = Date.now() + GA_SIMILAR_BUDGET;
         const fetched = await Promise.all(genres.map(id =>
-            gaApi("/api/genres/" + encodeURIComponent(id) + "?page=1&limit=20&sortBy=popular&locale=zh").catch(() => null)
+            gaApi("/api/genres/" + encodeURIComponent(id) + "?page=1&limit=20&sortBy=popular&locale=zh", { deadline: deadline })
+                .catch(() => null)
         ));
         const cands = Object.create(null);
         fetched.forEach((res, i) => {
@@ -2500,22 +2754,23 @@ async function gaSimilarMovies(data, code, options) {
     }
 }
 
-function gaDetailCovers(item, code) {
+async function gaDetailCovers(item, code) {
     if (!item || !gaMovieId(code)) return;
     code = gaMovieId(code);
     const cached = gaCachedPoster(code);
     if (cached) item.posterPath = cached;
-    else gaFillPosters([item]).catch(() => {});
+    else await gaFillPosters([item], Date.now() + 2000).catch(() => {});
     if (!item.backdropPaths || !item.backdropPaths.length) {
         const stills = gaStillsCacheGet()[code];
         if (stills && stills.length) {
             item.backdropPaths = stills;
-        } else {
+        } else if (!gaCoverEntry(GA_STILLS_MISS_KEY, GA_STILLS_CACHE_MAX, code)) {
             const job = "stills:" + code;
             if (!GA_COVER_STATE.jobs[job]) {
                 GA_COVER_STATE.jobs[job] = gaDmmStills(code).then(found => {
                     delete GA_COVER_STATE.jobs[job];
                     if (found.length) gaStillsCacheSet(code, found);
+                    else gaCoverWriteSoon(GA_STILLS_MISS_KEY, { [code]: { u: "", t: Date.now() } }, GA_STILLS_CACHE_MAX);
                 }).catch(() => { delete GA_COVER_STATE.jobs[job]; });
             }
         }
@@ -2524,15 +2779,16 @@ function gaDetailCovers(item, code) {
 
 async function loadDetail(link) {
     const owned = gaOwnedLink(link);
-    if (!owned) throw new Error("无法识别的详情链接: " + link);
+    if (!owned) throw new Error("GetAV：无法识别的详情链接，请从列表重新进入");
     const data = await gaFetchDetail(owned.code);
     if (!data) return [];
     const options = { private: owned.private };
     const item = gaDetailItem(data, owned.code, owned.title, options);
     if (!item) return [];
+    const posterTask = owned.private ? null : gaDetailCovers(item, owned.code);
     const related = await gaSimilarMovies(data, owned.code, options);
     if (related.length) item.relatedItems = related;
-    if (!owned.private) gaDetailCovers(item, owned.code);
+    if (posterTask) await posterTask;
     if (!item.posterPath) item.posterPath = item.backdropPath;
     return item;
 }
@@ -2578,12 +2834,6 @@ function gaPlayLines(data) {
     const sources = (Array.isArray(data.videoSources) ? data.videoSources : []).filter(s => s && typeof s === "object" && !Array.isArray(s)).slice(0, 64);
     sources.sort((a, b) => priority(b.priority) - priority(a.priority));
     sources.forEach(s => push(s.type, s.url));
-    if (!out.length) {
-        push("4K", data.localM3u8Path4k);
-        push("1080P", data.localM3u8Path);
-        push("中文字幕版", data.localM3u8PathCn);
-        push("无码", data.localM3u8PathUc);
-    }
     out.sort((a, b) => b.rank - a.rank);
     const names = Object.create(null);
     out.forEach(line => {
@@ -2612,15 +2862,21 @@ async function gaProbeLine(line) {
     if (!url) return "invalid";
     try {
         const res = await Widget.http.request({ url: url, method: "GET",
-            headers: { "User-Agent": GA_UA, Referer: "https://getav.me/", Accept: "*/*", Range: "bytes=0-63" },
-            timeout: 8 });
+            headers: { "User-Agent": GA_UA, Referer: "https://getav.me/", Accept: "*/*", Range: "bytes=0-1023" },
+            timeout: 6, allow_redirects: false });
         const status = gaStatus(res), body = res && res.data !== undefined ? res.data : res;
-        const text = typeof body === "string" ? body : "";
-        if (status === 403 || status === 404 || status === 410) return "invalid";
+        const text = typeof body === "string" ? body.replace(/^\uFEFF/, "") : "";
+        const type = gaContentType(res);
+        if (status === 429 || status === 449) return "unknown";
+        if (status && (status < 200 || status >= 300)) return "invalid";
         if (/^\s*<(?:!doctype|html)/i.test(text)) return "invalid";
-        return "valid";
+        if (/(?:text\/html|application\/(?:json|problem\+json))/i.test(type)) return "invalid";
+        if (/^\s*#EXTM3U(?:\s|$)/.test(text)) return "valid";
+        return "unknown";
     } catch (error) {
-        if (gaHttpStatus(error)) return "invalid";
+        const status = gaHttpStatus(error);
+        if (status === 429 || status === 449) return "unknown";
+        if (status) return "invalid";
         return "unknown";
     }
 }
@@ -2630,31 +2886,30 @@ const _lineCache = Object.create(null);
 async function gaProbedLines(data, code) {
     const lines = gaPlayLines(data);
     if (!lines.length) return [];
-    const valid = [], unknown = [];
-    const deadline = Date.now() + 15000;
-    for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        if (Date.now() > deadline) {
-            for (let j = i; j < lines.length; j++) unknown.push(lines[j]);
-            break;
+    const deadline = Date.now() + 9000;
+    const states = lines.map(() => "unknown");
+    let index = 0;
+    const worker = async () => {
+        while (index < lines.length) {
+            if (Date.now() + 3000 > deadline) return;
+            const i = index++, line = lines[i], now = Date.now(), hit = _lineCache[line.url];
+            if (hit && now >= hit.at && now - hit.at < 30000) { states[i] = hit.state; continue; }
+            const state = await gaProbeLine(line);
+            states[i] = state;
+            if (state !== "unknown") _lineCache[line.url] = { at: Date.now(), state: state };
         }
-        const hit = _lineCache[line.url], now = Date.now();
-        let res;
-        if (hit && now >= hit.at && now - hit.at < 30000) res = hit.res;
-        else {
-            res = await gaProbeLine(line);
-            _lineCache[line.url] = { at: Date.now(), res: res };
-        }
-        if (res === "valid") valid.push(line);
-        else if (res === "unknown") unknown.push(line);
-    }
+    };
+    await Promise.all([worker(), worker()]);
     const keys = Object.keys(_lineCache);
     if (keys.length > 200) {
         keys.sort((a, b) => _lineCache[a].at - _lineCache[b].at);
         keys.slice(0, keys.length - 200).forEach(k => { delete _lineCache[k]; });
     }
-    if (valid.length) return valid;
-    return unknown;
+    const probed = lines.map((line, i) => Object.assign({}, line, { probeState: states[i] }));
+    const valid = probed.filter(line => line.probeState === "valid");
+    const unknown = probed.filter(line => line.probeState === "unknown");
+    const usable = valid.concat(unknown);
+    return usable.length ? usable : probed.filter(line => line.probeState !== "invalid");
 }
 
 function gaHlsUrl(raw) {
@@ -2673,10 +2928,13 @@ async function loadResource(params) {
     if (!data) return [];
     const lines = await gaProbedLines(data, code);
     const hi = lines.filter(l => (l.rank || 0) >= 720);
-    const keep = hi.length ? hi : lines.slice(0, 1);
+    const verified = lines.filter(l => l.probeState === "valid");
+    const keep = hi.some(l => l.probeState === "valid") ? hi
+        : verified.length ? [verified[0]].concat(hi.filter(l => l.probeState !== "valid"))
+        : hi.length ? hi : lines.slice(0, 1);
     const result = keep.map(l => ({
         name: l.name,
-        description: gaLineDescription(code, l.name),
+        description: gaLineDescription(code, l.name) + (l.probeState === "valid" ? "" : " · 未验证"),
         url: l.url,
         customHeaders: {
             "User-Agent": GA_UA,
@@ -2780,14 +3038,20 @@ function gaDiscoverPersist(state) {
 
 function gaDiscoverStateSave(state, items) {
     if (!Array.isArray(items)) throw new Error("GetAV：发现结果格式异常");
-    const last = gaDiscoverIds(items.map(item => item && item.id), GA_PAGE_SIZE);
-    if (!last.length || last.length !== items.length) throw new Error("GetAV：发现结果身份无效，未记录为已展示");
+    const ids = gaDiscoverIds(items.map(item => item && item.id), GA_PAGE_SIZE);
+    if (!ids.length || ids.length !== items.length) throw new Error("GetAV：发现结果身份无效，未记录为已展示");
+    const live = gaDiscoverStateRead();
+    const fresh = items.filter(item => live.last.indexOf(gaDiscoverId(item)) < 0);
+    if (!fresh.length) throw new Error("GetAV 随机发现暂时没有新影片，请稍后刷新");
+    const last = gaDiscoverIds(fresh.map(item => item && item.id), GA_PAGE_SIZE);
+    state.seen = gaDiscoverIds(state.seen.concat(live.seen), GA_DISCOVER_MAX_SEEN);
     const recent = state.seen.filter(id => last.indexOf(id) < 0).concat(last);
     state.t = Date.now();
     state.seen = recent.slice(-GA_DISCOVER_MAX_SEEN);
     state.last = last;
     state.emittedSerial = state.serial;
     gaDiscoverPersist(state);
+    return fresh;
 }
 
 function gaDiscoverShuffle(rows) {
@@ -2849,8 +3113,7 @@ async function gaDiscoverBatch() {
         throw new Error("GetAV 随机发现暂时没有新影片，请稍后刷新；不会把上一批重排充数");
     }
     const items = await gaList({ movies: selected });
-    gaDiscoverStateSave(state, items);
-    return items;
+    return gaDiscoverStateSave(state, items);
 }
 
 function gaDiscoverLoad() {
@@ -2943,6 +3206,8 @@ async function loadCatalog(params) {
         const page = gaPageNum(params);
         const injected = gaInjected(params);
         if (injected) return gaListByFolder(injected.kind, injected.id, page, "latest");
+        const peopleId = gaCatalogId("star", params && params.peopleId);
+        if (peopleId) return gaListByFolder("star", peopleId, page, sort);
         const query = gaSafeText(params && params.catalogQuery).trim();
         const id = query ? await gaResolveCatalog(kind, query) : gaCatalogId(kind, params && params.catalogId);
         if (!id) throw new Error("GetAV：请选择目录，或填写完整名称/目录ID");
@@ -2972,7 +3237,9 @@ function gaSessionSetting(params, name) {
 }
 
 function gaSessionConfig(params) {
-    const host = gaSessionSetting(params, "sessionHost").trim().replace(/\/+$/, "").toLowerCase();
+    const selected = gaSessionSetting(params, "sessionHost").trim();
+    if (!selected) throw gaPersonalError("请先在全局参数明确选择 Cookie 所属的登录域名；未发送凭证");
+    const host = selected.replace(/\/+$/, "").toLowerCase();
     if (GA_SESSION_BIND_HOSTS.indexOf(host) < 0) throw gaPersonalError("登录域名不受支持；不会把凭证发送到其他域名");
     const input = gaSessionSetting(params, "sessionCookie");
     if (input.length > 8192 || /[\r\n\x00]/.test(input)) throw gaPersonalError("Cookie 格式无效，请重新复制请求 Cookie");
@@ -3136,14 +3403,7 @@ async function loadPersonal(params) {
         
         const owner = await gaSessionMe(config);
         
-        if (feed === "personalized") {
-            try { return await gaPersonalized(config, owner); }
-            catch (error) {
-                console.error("[getav.personal] 个性化推荐不可用，已回退到匿名热门");
-                const data = await gaApi("/api/recommendations/trending?limit=" + GA_PAGE_SIZE + "&locale=zh");
-                return gaList(data);
-            }
-        }
+        if (feed === "personalized") return await gaPersonalized(config, owner);
         const wrapped = feed === "favorites";
         const path = wrapped
             ? "/api/users/favorites?userId=" + encodeURIComponent(owner) + "&page=" + page + "&limit=" + GA_PAGE_SIZE

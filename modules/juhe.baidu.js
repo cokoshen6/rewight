@@ -1,4 +1,4 @@
-var WidgetMetadata = {"id":"juhe.baidu","title":"聚合百度版","version":"1.2.1","requiredVersion":"0.0.1","description":"纯百度聚合（花卷/虎斑/多多）：读取百度网盘分享并返回原画直链，不转存；只使用本模块百度 Cookie；旧版收藏/历史链接需重新添加。","author":"夏恩","site":"https://github.com/InchStudio/ForwardWidgets","detailCacheDuration":3600,"credentialSource":"local","globalParams":[{"name":"baiduCookie","title":"百度 Cookie","type":"input","value":""},{"name":"resourceCategory","title":"资源标签","type":"enumeration","value":"none","enumOptions":[{"title":"不标注","value":"none"},{"title":"8K标记(旧)","value":"8k"},{"title":"4K","value":"4k"},{"title":"1080P","value":"1080p"},{"title":"其他","value":"other"}]},{"name":"host_huajuan","title":"花卷站点地址","type":"input","value":"https://www.hjzhencai.top"},{"name":"host_huban","title":"虎斑站点地址","type":"input","value":"http://43.248.128.118:16969"},{"name":"host_duoduo","title":"多多站点地址","type":"input","value":"https://tv.214521.xyz"},{"name":"mediaRefApiKey","title":"MediaRef 密钥","type":"input","value":""}],"modules":[{"id":"loadResource","title":"聚合百度[盘]","description":"按当前影片详情并发搜索各源并返回百度网盘播放源","functionName":"loadResource","type":"stream","cacheDuration":0,"params":[]},{"id":"clearRexCatalogCache","title":"刷新网盘目录缓存","functionName":"clearRexCatalogCache","cacheDuration":0,"params":[]}],"search":{"title":"搜索聚合百度","functionName":"search","params":[{"name":"keyword","title":"关键词","type":"input","value":""},{"name":"page","title":"页码","type":"page","value":"1"}]}};
+var WidgetMetadata = {"id":"juhe.baidu","title":"聚合百度版","version":"1.2.2","requiredVersion":"0.0.1","description":"纯百度聚合（花卷/虎斑/多多）：读取百度网盘分享并返回原画直链，不转存；只使用本模块百度 Cookie；旧版收藏/历史链接需重新添加。","author":"夏恩","site":"https://github.com/InchStudio/ForwardWidgets","detailCacheDuration":3600,"credentialSource":"local","globalParams":[{"name":"baiduCookie","title":"百度 Cookie","type":"input","value":""},{"name":"resourceCategory","title":"资源标签","type":"enumeration","value":"none","enumOptions":[{"title":"不标注","value":"none"},{"title":"8K标记(旧)","value":"8k"},{"title":"4K","value":"4k"},{"title":"1080P","value":"1080p"},{"title":"其他","value":"other"}]},{"name":"host_huajuan","title":"花卷站点地址","type":"input","value":"https://www.hjzhencai.top"},{"name":"host_huban","title":"虎斑站点地址","type":"input","value":"http://43.248.128.118:16969"},{"name":"host_duoduo","title":"多多站点地址","type":"input","value":"https://tv.214521.xyz"},{"name":"mediaRefApiKey","title":"MediaRef 密钥","type":"input","value":""}],"modules":[{"id":"loadResource","title":"聚合百度[盘]","description":"按当前影片详情并发搜索各源并返回百度网盘播放源","functionName":"loadResource","type":"stream","cacheDuration":0,"params":[]},{"id":"clearRexCatalogCache","title":"刷新网盘目录缓存","functionName":"clearRexCatalogCache","cacheDuration":0,"params":[]}],"search":{"title":"搜索聚合百度","functionName":"search","params":[{"name":"keyword","title":"关键词","type":"input","value":""},{"name":"page","title":"页码","type":"page","value":"1"}]}};
 var DriveEngine = (function(){var WidgetMetadata;
 WidgetMetadata = {"id":"juhe.baidu.rex","title":"聚合百度版","version":"2.2.4","requiredVersion":"0.0.1","description":"全盘影视搜索，支持夸克、百度、UC、115、123、移动、天翼、迅雷网盘及外挂字幕。","author":"balge","site":"https://quanpan.xyz","detailCacheDuration":1800,"globalParams":[{"name":"site","title":"站点地址（留空使用全盘搜索）","type":"input","value":"https://quanpan.xyz"},{"name":"quarkCookie","title":"垮 Cookie","type":"input"},{"name":"baiduCookie","title":"佰 Cookie","type":"input"},{"name":"cookie115","title":"伍 Cookie","type":"input"},{"name":"xunleiAuth","title":"迅雷访问令牌","type":"input","value":"","placeholders":[{"title":"填写 access_token 或 Authorization；自动识别 Web/App；迅雷三项全部留空时使用通用配置","value":""}]},{"name":"xunleiRefreshToken","title":"迅雷刷新令牌","type":"input","value":"","placeholders":[{"title":"填写 refresh_token，用于自动续期；可留空；迅雷三项全部留空时使用通用配置","value":""}]},{"name":"xunleiDeviceId","title":"迅雷设备号","type":"input","value":"","placeholders":[{"title":"填写 device_id；留空优先从令牌读取，否则使用默认设备号；迅雷三项全部留空时使用通用配置","value":""}]},{"name":"guangyaAuth","title":"光鸭访问令牌","type":"input","value":"","placeholders":[{"title":"填写 accessToken；光鸭三项全部留空时使用通用配置","value":""}]},{"name":"guangyaRefreshToken","title":"光鸭刷新令牌","type":"input","value":"","placeholders":[{"title":"填写 refreshToken，用于自动续期；可留空；光鸭三项全部留空时使用通用配置","value":""}]},{"name":"guangyaDeviceId","title":"光鸭设备号","type":"input","value":"","placeholders":[{"title":"填写 deviceId；留空使用默认设备号；光鸭三项全部留空时使用通用配置","value":""}]},{"name":"multiSource","title":"聚合搜索","type":"enumeration","value":"enabled","enumOptions":[{"title":"启用","value":"enabled"},{"title":"禁用","value":"disabled"}]}],"modules":[{"id":"searchResources","title":"搜索网盘资源","functionName":"search","cacheDuration":0,"params":[{"name":"keyword","title":"关键词","type":"input"}]},{"id":"refreshCatalog","title":"刷新目录缓存","functionName":"clearRexCatalogCache","cacheDuration":0,"params":[]},{"id":"loadResource","title":"加载资源","functionName":"loadResource","type":"stream","cacheDuration":0,"params":[]}],"search":{"title":"全盘搜索","functionName":"search","params":[{"name":"keyword","title":"关键词","type":"input"},{"name":"page","title":"页码","type":"page"}]}};
 
@@ -892,6 +892,13 @@ function qpSelectVideo(files,params){
 }
 function qpCandidateLimit(){const n=Number(cpSetting("maxShareCandidates","2"));return [1,2,3,5].includes(n)?n:2;}
 function qpCandidateKey(share){return JSON.stringify([share.provider,share.shareId,share.passcode||""]);}
+function juheSiteLabelFromRef(siteRef){
+ var key=String(siteRef||"").split("|")[0];
+ if(key==="huajuan")return "花卷";
+ if(key==="huban")return "虎斑";
+ if(key==="duoduo")return "多多";
+ return "";
+}
 async function findEpisodeResource(params,linkInfo,onSource){
  if(params.type==="movie"&&cpRequestedYear(params).conflict)return null;
  const claimed=new Set(),counts=new Map(),sources=[],pending=[],shareChains=new Map(),resolveChains=new Map(),deadShares=new Set(),profile=cpActiveProfile||cpProfile,limit=qpCandidateLimit();
@@ -933,7 +940,7 @@ async function findEpisodeResource(params,linkInfo,onSource){
     const catalog=preparedCatalog;cpCheck(profile);
     index.entries[key]={catalog};
     const video=await cpB7SelectVideo(catalog.list||[],cpFileCatalogParams(Object.assign({},candidateParams,{cpFileContextTitle:descriptor.title}),catalog.list||[]),descriptor.cpB7MatchTitles);cpCheck(profile);if(!video)return;matched++;
-    const source={action:"play",provider:checked.provider,lineName:providerName(checked.provider)+"#"+ordinal,channelUsername:"",channelDisplayName:"",
+    const source={action:"play",provider:checked.provider,lineName:providerName(checked.provider)+"#"+ordinal,channelUsername:"",channelDisplayName:"",juheSiteLabel:juheSiteLabelFromRef(candidate.siteRef),
      qpCandidateOrder:order,packageSizeScope:catalog.cpTargetDirectory&&!catalog.cpTargetDirectory.completeShare?'directory':'share',packageSizeBytes:Number(catalog.packageSizeBytes||0),videoInfo:video,title:formatVideoName(video.file_name,video.size),qpFreshCatalog:(catalog.cpTargetDirectory?catalog!==cached:!cached)&&qpOperation?.catalogReads?.has(qpShareCatalogKey(checked))===true};
     const resolutionKey=['quark','uc','baidu','115','tianyi','yidong'].includes(checked.provider)?shareKey:checked.provider;
     const resolution=(resolveChains.get(resolutionKey)||Promise.resolve()).then(async()=>{
@@ -1616,8 +1623,13 @@ formatPlaybackResource=function(resource,source,params){
  const rawTitle=params.seriesName||params.title||(resource.quality==="preview"?"视频":source.title||v.file_name||"视频");
  const title=forced?cpWithoutResolution(rawTitle)||"视频":rawTitle;
  const episode=params.type!=="movie"&&params.episode?" 第"+(params.season||1)+"季 第"+params.episode+"集":"";
- const station=(forced?cpWithoutResolution(WidgetMetadata.title):WidgetMetadata.title).replace(/^猫\s*·\s*/, "");
- result.name=(size?"["+size+"] ":"")+[provider,quality,station].filter(Boolean).join(" · ");
+ var juheSiteLabel=source.juheSiteLabel||juheSiteLabelFromRef(source.siteRef)||"";
+ if(juheSiteLabel){
+  result.name=size?juheSiteLabel+" "+size:juheSiteLabel;
+ }else{
+  const station=(forced?cpWithoutResolution(WidgetMetadata.title):WidgetMetadata.title).replace(/^猫\s*·\s*/, "");
+  result.name=(size?"["+size+"] ":"")+[provider,quality,station].filter(Boolean).join(" · ");
+ }
  result.description=[title+episode,...facts,size].filter(Boolean).join(" · ");
  if(forced)result.resolution=resolution;
  if(resource.quality)result.quality=resource.quality;
@@ -5743,25 +5755,8 @@ function juheDiscovery(params) {
   };
 }
 
-function juheQualityLabel(params) {
-  var value = juheText((params && (params.resourceCategory || params.quality_tag)) || 'none').toLowerCase();
-  if (value === '4k') return '4K';
-  if (value === '1080p' || value === '1080' || value === 'fhd') return '1080P';
-  if (value === 'other' || value === 'others' || value === '其他' || value === '其它') return '其他';
-  if (value === '8k') return '8K(手动)';
-  return '';
-}
 function juheLabelResources(resources, params) {
-  if (!Array.isArray(resources)) return resources;
-  var label = juheQualityLabel(params);
-  if (!label) return resources;
-  return resources.map(function (item) {
-    if (!item || typeof item !== 'object') return item;
-    var copy = Object.assign({}, item);
-    if (copy.title && String(copy.title).indexOf(label) !== 0) copy.title = label + ' ' + copy.title;
-    if (copy.name && String(copy.name).indexOf(label) !== 0) copy.name = label + ' ' + copy.name;
-    return copy;
-  });
+  return resources;
 }
 function juheLabelDetail(detail, params) {
   if (detail && Array.isArray(detail.episodeItems)) {

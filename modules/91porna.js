@@ -3,7 +3,7 @@ WidgetMetadata = {
   title: "91视频",
   description: "91视频：海量成人视频、国产原创与日本AV主题合集、AI短剧、短视频、黑料吃瓜与合集",
   author: "Coko",
-  version: "1.1.5",
+  version: "1.1.9",
   requiredVersion: "0.0.1",
   iconurl: "https://tu.100923.xyz/file/1795041695096_91porna-icon-round.png",
   detailCacheDuration: 60,
@@ -243,7 +243,7 @@ function npHeaders(referer, extra) {
 }
 
 async function npGetText(url, extraHeaders) {
-  const r = await Widget.http.get(url, { headers: npHeaders(undefined, extraHeaders) });
+  const r = await Widget.http.request({ url: url, method: "GET", headers: npHeaders(undefined, extraHeaders), timeout: 20, decodable: true });
   return typeof r.data === "string" ? r.data : String(r.data || "");
 }
 
@@ -271,8 +271,9 @@ function npProxyBase(params) {
 
 function npCover(picUrl, base) {
   if (!picUrl) return "";
-  if (base) return base + "/?url=" + encodeURIComponent(picUrl) + "&site=91porna.com";
-  return picUrl;
+  const fixed = String(picUrl).replace("https://pic.qnlycc.cn/", "https://new2.qnlycc.cn/");
+  if (base) return base + "/?url=" + encodeURIComponent(fixed) + "&site=91porna.com";
+  return fixed;
 }
 
 function npPage(params) {
@@ -529,10 +530,7 @@ function npOrder(params) {
 }
 
 async function loadThemes(params = {}) {
-  let theme = npTheme(params);
-  const gid = String((params && params.genreId) || "").trim();
-  const gm = gid.match(/^theme:(\d+)$/);
-  if (gm) theme = gm[1];
+  const theme = npTheme(params);
   const order = npOrder(params);
   const page = npPage(params);
   const base = npProxyBase(params);
@@ -675,8 +673,8 @@ function npParseLink(link) {
   if (m) return { key: m[1], kind: "short" };
   m = s.match(/^91porna:ms:(.+)$/);
   if (m) return { key: m[1], kind: "set" };
-  m = s.match(/^91porna:cg:(\d+)$/);
-  if (m) return { key: m[1], kind: "cg" };
+  m = s.match(/^91porna:cg:(\d+)(?::ep(\d+))?$/);
+  if (m) return { key: m[1], kind: "cg", ep: m[2] ? Number(m[2]) : 0 };
   m = s.match(/91porna:([A-Za-z0-9]+)/);
   if (m) return { key: m[1], kind: /^\d+$/.test(m[1]) ? "detail" : "avdetail" };
   m = s.match(/91porna\.com\/ai\/([\w-]+)(?:\/episode-(\d+))?/);
@@ -685,8 +683,8 @@ function npParseLink(link) {
   if (m) return { key: m[1], kind: "short" };
   m = s.match(/91porna\.com\/moviesets\/(.+)/);
   if (m) return { key: m[1].replace(/\/+$/, ""), kind: "set" };
-  m = s.match(/91porna\.com\/heiliao-chigua\/(\d+)/);
-  if (m) return { key: m[1], kind: "cg" };
+  m = s.match(/91porna\.com\/heiliao-chigua\/(\d+)(?:#ep(\d+))?/);
+  if (m) return { key: m[1], kind: "cg", ep: m[2] ? Number(m[2]) : 0 };
   m = s.match(/91porna\.com\/comic\/index\/(detail|avdetail)\?video_key=([^"&]+)/);
   if (m) return { key: m[2], kind: m[1] };
   return null;
@@ -787,26 +785,56 @@ async function npDetailSet(target) {
   const videos = npParseCards(gm ? gm[1] : html, base);
   const seen = {};
   videos.forEach(function (v) { seen[v.id] = 1; });
-  for (let p = 2; p <= 21; p++) {
-    let ph;
-    try {
-      ph = await npGetText(url + "/" + p);
-    } catch (e) {
-      break;
-    }
-    const pm = ph.match(/<ul class="ms-d-works-grid video-items">([\s\S]*?)<\/ul>/);
-    const more = npParseCards(pm ? pm[1] : ph, base);
-    let added = 0;
-    more.forEach(function (v) {
-      if (!seen[v.id]) {
-        seen[v.id] = 1;
-        videos.push(v);
-        added++;
-      }
-    });
-    if (!added) break;
+  const escKey = target.key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pageRe = new RegExp("/moviesets/" + escKey + "/(\\d+)", "g");
+  let maxPage = 1;
+  let pm;
+  while ((pm = pageRe.exec(html)) !== null) {
+    const n = Number(pm[1]);
+    if (!isNaN(n) && n > maxPage && n <= 21) maxPage = n;
   }
-  if (videos.length > 1) item.episodeItems = videos;
+  if (maxPage > 1) {
+    const jobs = [];
+    for (let p = 2; p <= maxPage; p++) {
+      jobs.push(npGetText(url + "/" + p).catch(function () { return ""; }));
+    }
+    const pages = await Promise.all(jobs);
+    pages.forEach(function (ph) {
+      if (!ph) return;
+      const m = ph.match(/<ul class="ms-d-works-grid video-items">([\s\S]*?)<\/ul>/);
+      const more = npParseCards(m ? m[1] : ph, base);
+      more.forEach(function (v) {
+        if (!seen[v.id]) {
+          seen[v.id] = 1;
+          videos.push(v);
+        }
+      });
+    });
+  } else {
+    for (let p = 2; p <= 21; p++) {
+      let ph;
+      try {
+        ph = await npGetText(url + "/" + p);
+      } catch (e) {
+        break;
+      }
+      const m = ph.match(/<ul class="ms-d-works-grid video-items">([\s\S]*?)<\/ul>/);
+      const more = npParseCards(m ? m[1] : ph, base);
+      let added = 0;
+      more.forEach(function (v) {
+        if (!seen[v.id]) {
+          seen[v.id] = 1;
+          videos.push(v);
+          added++;
+        }
+      });
+      if (!added) break;
+    }
+  }
+  if (videos.length > 1) {
+    videos.forEach(function (v, i) { v.episode = i + 1; });
+    item.episodeItems = videos;
+  }
   return item;
 }
 
@@ -831,17 +859,49 @@ async function npDetailChigua(target) {
   item.description = npMetaDesc(html);
   const tags = String(d.tag || "").split(",").map(function (t) { return t.trim(); }).filter(Boolean);
   if (tags.length) item.subtitle = tags.join(" · ");
+  try {
+    const pm = html.match(/data-playback-post="(\d+)"/);
+    if (pm) {
+      const data = await npPostVideos(pm[1], url);
+      if (data && Array.isArray(data.videos) && data.videos.length > 1) {
+        item.episodeItems = data.videos.map(function (v, i) {
+          const n = Number(v.index);
+          const num = isNaN(n) ? i + 1 : n + 1;
+          return {
+            id: "91porna:cg:" + target.key + ":ep" + num,
+            link: url + "#ep" + num,
+            type: "video",
+            title: "第" + num + "段",
+            episode: num
+          };
+        });
+      }
+    }
+  } catch (e) {}
   return item;
+}
+
+function npPrefetchDetail(item) {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return;
+  const ep = Array.isArray(item.episodeItems) && item.episodeItems.length ? item.episodeItems[0] : null;
+  const cand = ep || item;
+  const id = cand.id || "";
+  const link = cand.link || "";
+  if (!id && !link) return;
+  try {
+    const p = loadResource({ id: id, link: link });
+    if (p && typeof p.catch === "function") p.catch(function () {});
+  } catch (e) {}
 }
 
 async function loadDetail(link) {
   try {
     const target = npParseLink(link);
     if (!target) throw new Error("无法识别的详情链接: " + link);
-    if (target.kind === "ai") return await npDetailDrama(target);
-    if (target.kind === "short") return await npDetailShort(target);
-    if (target.kind === "set") return await npDetailSet(target);
-    if (target.kind === "cg") return await npDetailChigua(target);
+    if (target.kind === "ai") { const it = await npDetailDrama(target); npPrefetchDetail(it); return it; }
+    if (target.kind === "short") { const it = await npDetailShort(target); npPrefetchDetail(it); return it; }
+    if (target.kind === "set") { const it = await npDetailSet(target); npPrefetchDetail(it); return it; }
+    if (target.kind === "cg") { const it = await npDetailChigua(target); npPrefetchDetail(it); return it; }
     const base = npProxyBase();
     const url = NP_BASE + "/comic/index/" + target.kind + "?video_key=" + encodeURIComponent(target.key);
     const html = await npGetText(url);
@@ -868,6 +928,7 @@ async function loadDetail(link) {
     }
     const tags = String(d.tag || "").split(",").map(function (t) { return t.trim(); }).filter(Boolean);
     if (tags.length) item.subtitle = tags.join(" · ");
+    npPrefetchDetail(item);
     return item;
   } catch (e) {
     console.error("[loadDetail] 失败:", e.message || e);
@@ -964,11 +1025,6 @@ async function npAiPlay(slug, ep) {
       if (String(p.url || "").indexOf("/episode-" + ep) >= 0) { entry = p; break; }
     }
   }
-  if (!entry && boot.current) {
-    for (const p of boot.playlist) {
-      if (Number(p.ep) === Number(boot.current)) { entry = p; break; }
-    }
-  }
   if (!entry || !entry.play) return null;
   return { url: entry.play, referer: url };
 }
@@ -1005,9 +1061,42 @@ async function npPostPlayback(pid, referer) {
   return body.data;
 }
 
+async function npPostVideos(pid, referer) {
+  const key = "91porna_post_" + pid;
+  try {
+    const hit = await Widget.storage.get(key);
+    if (hit && hit.data && hit.at && Date.now() - hit.at < 600000) return hit.data;
+  } catch (e) {}
+  const data = await npPostPlayback(pid, referer);
+  if (data) {
+    try { await Widget.storage.set(key, { at: Date.now(), data: data }); } catch (e) {}
+  }
+  return data;
+}
+
+function npPlayCacheKey(params) {
+  const candidates = [];
+  if (params) {
+    if (params.link) candidates.push(params.link);
+    if (params.id) candidates.push(params.id);
+    if (params.item) {
+      if (params.item.link) candidates.push(params.item.link);
+      if (params.item.id) candidates.push(params.item.id);
+    }
+  }
+  for (const c of candidates) {
+    const t = npParseLink(c);
+    if (t) {
+      let k = "91porna_play_" + t.kind + ":" + t.key;
+      if (t.kind === "ai" || t.kind === "cg") k += ":ep" + (t.ep && t.ep > 0 ? t.ep : 1);
+      return k;
+    }
+  }
+  return "";
+}
+
 async function loadResource(params = {}) {
-  const cand = (params && (params.link || params.id)) || (params && params.item && (params.item.link || params.item.id)) || "";
-  const cacheKey = cand ? "91porna_play_" + String(cand) : "";
+  const cacheKey = npPlayCacheKey(params);
   if (cacheKey) {
     try {
       const hit = await Widget.storage.get(cacheKey);
@@ -1064,21 +1153,26 @@ async function npResolveResource(params = {}) {
       const html = await npGetText(referer);
       const pm = html.match(/data-playback-post="(\d+)"/);
       if (!pm) return [];
-      const data = await npPostPlayback(pm[1], referer);
+      const data = await npPostVideos(pm[1], referer);
       if (!data || !data.videos.length) return [];
       const headers = { Referer: referer, "User-Agent": NP_UA };
       const cdn = data.cdn || {};
       if (cdn.authKey && cdn.authValue) headers[cdn.authKey] = cdn.authValue;
       if (cdn.app) headers["x-cdn-app"] = cdn.app;
-      return data.videos.map(function (v, i) {
+      const want = target.ep && target.ep > 0 ? target.ep : 1;
+      let pick = null;
+      for (const v of data.videos) {
         const n = Number(v.index);
-        return {
-          name: "第" + (isNaN(n) ? i + 1 : n + 1) + "段",
-          url: v.url,
-          playerType: "system",
-          customHeaders: headers
-        };
-      });
+        if (!isNaN(n) && n + 1 === want) { pick = v; break; }
+      }
+      if (!pick) pick = data.videos[want - 1] || data.videos[0];
+      if (!pick || !pick.url) return [];
+      return [{
+        name: "第" + want + "段",
+        url: pick.url,
+        playerType: "system",
+        customHeaders: headers
+      }];
     }
     if (target.kind === "set") return [];
     const numericId = await npResolveNumericId(target);

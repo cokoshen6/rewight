@@ -1,7 +1,7 @@
 WidgetMetadata = {
   id: "jav",
   title: "JAV聚合",
-  version: "1.4.5",
+  version: "1.4.6",
   requiredVersion: "0.0.1",
   description: "按番号聚合 JAVDay、123AV、Manko、JavMit 播放源，只保留 720p 及以上的线路。",
   author: "Coko",
@@ -107,6 +107,7 @@ function unescapeJs(v) {
 
 const LOAD_BUDGET = 8000;
 const SOURCE_BUDGET_MS = { "JAVDay": 6000, "123AV": 8000, "Manko": 8000, "JavMit": 5000 };
+const SEARCH_BUDGET_MS = { "JAVDay": 2000, "123AV": 4000, "Manko": 6000, "JavMit": 4000 };
 let DEADLINE = 0;
 function budgetLeft() {
   return DEADLINE ? DEADLINE - Date.now() : 99999;
@@ -801,8 +802,8 @@ async function loadResource(params = {}) {
 
   const startAt = Date.now();
   DEADLINE = startAt + LOAD_BUDGET;
-  function sourceDl(name) {
-    return Math.min(DEADLINE, startAt + (SOURCE_BUDGET_MS[name] || LOAD_BUDGET));
+  function searchDl(name) {
+    return Math.min(DEADLINE, startAt + (SEARCH_BUDGET_MS[name] || LOAD_BUDGET));
   }
   const matched = [];
   const direct = direct0;
@@ -810,20 +811,25 @@ async function loadResource(params = {}) {
     if (direct.source === "Manko") {
       const id = (text.match(/movie-info\/([A-Za-z0-9]+)/) || [])[1];
       const mankoSource = SOURCES.filter(function (s) { return s.name === "Manko"; })[0];
-      const api = id ? await mankoApi(mankoSource, sourceDl("Manko")) : "";
+      const api = id ? await mankoApi(mankoSource, searchDl("Manko")) : "";
       if (id && api) matched.push({ title: "", url: api + "/swx/movie/detail/" + id, id: id, source: "Manko" });
     } else {
       matched.push(direct);
     }
   } else {
     const searched = await Promise.all(SOURCES.map(function (source) {
-      return searchSource(source, code, sourceDl(source.name));
+      return searchSource(source, code, searchDl(source.name));
     }));
     for (const rows of searched) {
       for (const row of rows) matched.push(row);
     }
   }
-  const groups = await Promise.all(matched.map(function (row) { return resourcesFor(row, code || "", sourceDl(row.source)); }));
+  const resourceStart = Date.now();
+  DEADLINE = resourceStart + LOAD_BUDGET;
+  function resourceDl(name) {
+    return Math.min(DEADLINE, resourceStart + (SOURCE_BUDGET_MS[name] || LOAD_BUDGET));
+  }
+  const groups = await Promise.all(matched.map(function (row) { return resourcesFor(row, code || "", resourceDl(row.source)); }));
   const result = [], seenUrl = Object.create(null);
   for (const group of groups) {
     for (const item of group) {
